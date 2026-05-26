@@ -1,0 +1,122 @@
+﻿[
+  {
+    "id": "poi_01",
+    "name": "鲁家村游客服务中心",
+    "category": "service",
+    "categoryLabel": "公共服务",
+    "coordinates": [119.668, 30.620, 50],
+    "description": "提供旅游咨询、票务服务、导游讲解等一站式服务",
+    "status": "正常运营",
+    "icon": "service"
+  },
+  {
+    "id": "poi_02",
+    "name": "鲁家村文化礼堂",
+    "category": "service",
+    "categoryLabel": "公共服务",
+    "coordinates": [119.670, 30.622, 55],
+    "description": "村民文化活动中心，举办各类文艺演出和村民大会",
+    "status": "正常运营",
+    "icon": "service"
+  },
+  {
+    "id": "poi_03",
+    "name": "鲁家村卫生服务站",
+    "category": "service",
+    "categoryLabel": "公共服务",
+    "coordinates": [119.666, 30.619, 48],
+    "description": "提供基本医疗服务和公共卫生服务",
+    "status": "正常运营",
+    "icon": "hospital"
+  },
+  {
+    "id": "poi_04",
+    "name": "鲁家村小学",
+    "category": "service",
+    "categoryLabel": "公共服务",
+    "coordinates": [119.664, 30.621, 52],
+    "description": "村小教学点，服务周边适龄儿童入学",
+    "status": "正常运营",
+    "icon": "school"
+  },
+  {
+    "id": "poi_05",
+    "name": "白茶生态观光园",
+    "category": "tourism",
+    "categoryLabel": "旅游景点",
+    "coordinates": [119.685, 30.625, 60],
+    "description": "千亩白茶种植基地，集观光、采摘、制茶体验于一体",
+    "status": "开放中",
+    "icon": "tourism"
+  },
+  {
+    "id": "poi_06",
+    "name": "家庭农场示范区",
+    "category": "tourism",
+    "categoryLabel": "旅游景点",
+    "coordinates": [119.675, 30.635, 55],
+    "description": "多个特色家庭农场，提供农事体验和乡村生活体验",
+    "status": "开放中",
+    "icon": "tourism"
+  },
+  {
+    "id": "poi_07",
+    "name": "花海观景台",
+    "category": "tourism",
+    "categoryLabel": "旅游景点",
+    "coordinates": [119.665, 30.633, 70],
+    "description": "四季花卉观赏区，设有观景平台和步道",
+    "status": "开放中",
+    "icon": "tourism"
+  },
+  {
+    "id": "poi_08",
+    "name": "村民活动广场",
+    "category": "service",
+    "categoryLabel": "公共服务",
+    "coordinates": [119.668, 30.624, 50],
+    "description": "村民健身休闲、集会活动的中心广场",
+    "status": "正常运营",
+    "icon": "service"
+  },
+  {
+    "id": "poi_09",
+    "name": "安吉白茶加工中心",
+    "category": "agriculture",
+    "categoryLabel": "农业基地",
+    "coordinates": [119.680, 30.618, 48],
+    "description": "现代化茶叶加工车间，年加工能力100吨",
+    "status": "生产中",
+    "icon": "agriculture"
+  },
+  {
+    "id": "poi_10",
+    "name": "智能温室大棚",
+    "category": "agriculture",
+    "categoryLabel": "农业基地",
+    "coordinates": [119.672, 30.614, 45],
+    "description": "现代化智能温室，培育高端花卉和蔬菜种苗",
+    "status": "生产中",
+    "icon": "agriculture"
+  },
+  {
+    "id": "poi_11",
+    "name": "太阳能光伏电站",
+    "category": "infrastructure",
+    "categoryLabel": "基础设施",
+    "coordinates": [119.690, 30.638, 65],
+    "description": "村级分布式光伏电站，装机容量500kW",
+    "status": "正常发电",
+    "icon": "infrastructure"
+  },
+  {
+    "id": "poi_12",
+    "name": "污水处理站",
+    "category": "infrastructure",
+    "categoryLabel": "基础设施",
+    "coordinates": [119.658, 30.616, 45],
+    "description": "村级污水处理设施，日处理能力200吨",
+    "status": "正常运行",
+    "icon": "infrastructure"
+  }
+]

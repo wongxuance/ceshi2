@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no" />
+  <title>智慧乡村 — 鲁家村 | Smart Village</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏡</text></svg>" />
+
+  <!-- CesiumJS -->
+  <script src="/Build/CesiumUnminified/Cesium.js"></script>
+  <style>
+    @import url(/Build/CesiumUnminified/Widgets/widgets.css);
+  </style>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loadingScreen">
+    <div class="loading-logo">🏡</div>
+    <div class="loading-text">智慧乡村 · 加载中</div>
+    <div class="loading-bar">
+      <div class="loading-bar-inner"></div>
+    </div>
+  </div>
+
+  <!-- Cesium Container -->
+  <div id="cesiumContainer"></div>
+
+  <!-- POI Info Bubble -->
+  <div id="poiBubble" class="poi-bubble"></div>
+
+  <!-- Sidebar Toggle Button -->
+  <button id="sidebarToggle" onclick="SmartVillage.toggleSidebar()" title="切换面板">
+    <span class="icon-open">☰</span>
+    <span class="icon-close">✕</span>
+  </button>
+
+  <!-- Sidebar Panel -->
+  <div id="sidebar">
+    <!-- Village Header -->
+    <div class="village-header">
+      <div class="village-icon">🏡</div>
+      <div class="village-info">
+        <h1 id="villageName">鲁家村</h1>
+        <div class="subtitle" id="villageSubtitle">浙江省 · 安吉县</div>
+      </div>
+    </div>
+
+    <!-- Overview Info Grid -->
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="card-value" id="infoPopulation">2,200<span class="unit">人</span></div>
+        <div class="card-label">👥 常住人口</div>
+      </div>
+      <div class="info-card">
+        <div class="card-value" id="infoArea">16.7<span class="unit">km²</span></div>
+        <div class="card-label">📐 辖区面积</div>
+      </div>
+      <div class="info-card">
+        <div class="card-value" id="infoIncome">4.8<span class="unit">万元</span></div>
+        <div class="card-label">💰 人均收入</div>
+      </div>
+      <div class="info-card">
+        <div class="card-value" id="infoTourists">85<span class="unit">万人次</span></div>
+        <div class="card-label">🎫 年游客量</div>
+      </div>
+    </div>
+
+    <!-- Data Layers -->
+    <div class="section-title">🗺️ 数据图层</div>
+    <div class="layer-controls">
+      <div class="layer-item active" data-layer="boundary">
+        <span class="layer-color" style="background:#38bdf8"></span>
+        <span class="layer-label">村庄边界</span>
+        <span class="layer-toggle"></span>
+      </div>
+      <div class="layer-item active" data-layer="farmland">
+        <span class="layer-color" style="background:#34d399"></span>
+        <span class="layer-label">农田区</span>
+        <span class="layer-toggle"></span>
+      </div>
+      <div class="layer-item active" data-layer="teaGarden">
+        <span class="layer-color" style="background:#34d399"></span>
+        <span class="layer-label">茶园</span>
+        <span class="layer-toggle"></span>
+      </div>
+      <div class="layer-item active" data-layer="flowerBase">
+        <span class="layer-color" style="background:#fbbf24"></span>
+        <span class="layer-label">花卉苗木基地</span>
+        <span class="layer-toggle"></span>
+      </div>
+      <div class="layer-item active" data-layer="bambooForest">
+        <span class="layer-color" style="background:#4ade80"></span>
+        <span class="layer-label">竹林</span>
+        <span class="layer-toggle"></span>
+      </div>
+      <div class="layer-item active" data-layer="residential">
+        <span class="layer-color" style="background:#f87171"></span>
+        <span class="layer-label">居住区</span>
+        <span class="layer-toggle"></span>
+      </div>
+      <div class="layer-item active" data-layer="pois">
+        <span class="layer-color" style="background:#a78bfa"></span>
+        <span class="layer-label">兴趣点 (POI)</span>
+        <span class="layer-toggle"></span>
+      </div>
+    </div>
+
+    <!-- POI Legend -->
+    <div class="section-title">📍 POI 图例</div>
+    <div class="poi-legend" id="poiLegend"></div>
+
+    <!-- Statistics -->
+    <div class="section-title">📊 关键数据</div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value" id="statTea">3.8<span class="unit">千亩</span></div>
+        <div class="stat-label">🍵 茶园面积</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statFlower">1,200<span class="unit">亩</span></div>
+        <div class="stat-label">🌸 花卉基地</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statBamboo">2.5<span class="unit">千亩</span></div>
+        <div class="stat-label">🎋 竹林</div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value" id="statRoads">45<span class="unit">公里</span></div>
+        <div class="stat-label">🛣️ 村内道路</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statSolar">500<span class="unit">kW</span></div>
+        <div class="stat-label">☀️ 光伏发电</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statGreen">76<span class="unit">%</span></div>
+        <div class="stat-label">🌿 绿化覆盖率</div>
+      </div>
+    </div>
+
+    <!-- Mini Charts -->
+    <div class="section-title">📈 人均收入趋势</div>
+    <div class="mini-chart" id="incomeChart"></div>
+
+    <div class="section-title">📈 年游客量趋势</div>
+    <div class="mini-chart" id="visitorChart"></div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button class="btn btn-primary" onclick="SmartVillage.resetView()" title="飞回村庄正上方">
+        🎯 复位视角
+      </button>
+      <button class="btn" onclick="SmartVillage.toggleFullscreen()" title="全屏展示">
+        ⛶ 全屏
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom Status Bar -->
+  <div id="statusBar">
+    <div class="status-item">
+      <span class="status-dot"></span>
+      <span>系统运行中</span>
+    </div>
+    <span class="divider"></span>
+    <div class="status-item">
+      <span>📅</span>
+      <span id="dateDisplay"></span>
+    </div>
+    <span class="divider"></span>
+    <div class="status-item">
+      <span>🕐</span>
+      <span id="clockDisplay"></span>
+    </div>
+    <span class="divider"></span>
+    <div class="status-item">
+      <span>📏</span>
+      <span>高度: <span id="heightDisplay">--</span></span>
+    </div>
+    <span class="divider"></span>
+    <div class="status-item">
+      <span>📍</span>
+      <span>119.68°E, 30.63°N</span>
+    </div>
+  </div>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>

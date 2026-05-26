@@ -1,0 +1,65 @@
+﻿{
+  "population": {
+    "total": 2200,
+    "households": 610,
+    "trend": [
+      { "year": 2018, "value": 2080 },
+      { "year": 2019, "value": 2120 },
+      { "year": 2020, "value": 2150 },
+      { "year": 2021, "value": 2170 },
+      { "year": 2022, "value": 2185 },
+      { "year": 2023, "value": 2200 },
+      { "year": 2024, "value": 2215 }
+    ]
+  },
+  "economy": {
+    "totalOutput": 18500,
+    "outputUnit": "万元",
+    "perCapitaIncome": 48000,
+    "incomeUnit": "元",
+    "incomeTrend": [
+      { "year": 2018, "value": 28000 },
+      { "year": 2019, "value": 32000 },
+      { "year": 2020, "value": 35000 },
+      { "year": 2021, "value": 39000 },
+      { "year": 2022, "value": 43000 },
+      { "year": 2023, "value": 46000 },
+      { "year": 2024, "value": 48000 }
+    ]
+  },
+  "tourism": {
+    "annualVisitors": 85,
+    "visitorUnit": "万人次",
+    "tourismIncome": 6200,
+    "incomeUnit": "万元",
+    "visitorTrend": [
+      { "year": 2018, "value": 35 },
+      { "year": 2019, "value": 48 },
+      { "year": 2020, "value": 42 },
+      { "year": 2021, "value": 56 },
+      { "year": 2022, "value": 68 },
+      { "year": 2023, "value": 78 },
+      { "year": 2024, "value": 85 }
+    ]
+  },
+  "agriculture": {
+    "teaGarden": 3800,
+    "teaUnit": "亩",
+    "annualTeaOutput": 280,
+    "teaOutputUnit": "吨",
+    "flowerBase": 1200,
+    "flowerUnit": "亩",
+    "bambooForest": 2500,
+    "bambooUnit": "亩"
+  },
+  "infrastructure": {
+    "roads": 45,
+    "roadUnit": "公里",
+    "solarPower": 500,
+    "powerUnit": "kW",
+    "sewageTreatment": 200,
+    "sewageUnit": "吨/天",
+    "greenCoverage": 76,
+    "greenUnit": "%"
+  }
+}

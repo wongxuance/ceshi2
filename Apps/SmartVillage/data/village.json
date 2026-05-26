@@ -1,0 +1,31 @@
+﻿{
+  "name": "鲁家村",
+  "englishName": "Lujia Village",
+  "location": {
+    "province": "浙江省",
+    "city": "湖州市",
+    "county": "安吉县",
+    "coordinates": {
+      "latitude": 30.63,
+      "longitude": 119.68
+    }
+  },
+  "overview": {
+    "area": 16.7,
+    "areaUnit": "km²",
+    "population": 2200,
+    "households": 610,
+    "description": "鲁家村是浙江省安吉县递铺街道下辖的行政村，是'中国美丽乡村'精品示范村。村庄以白茶、花卉苗木和乡村旅游为主导产业，通过'公司+村+家庭农场'模式实现乡村振兴。"
+  },
+  "industries": [
+    { "name": "白茶种植", "type": "agriculture", "description": "安吉白茶核心产区之一" },
+    { "name": "花卉苗木", "type": "agriculture", "description": "特色花卉苗木培育基地" },
+    { "name": "乡村旅游", "type": "tourism", "description": "家庭农场观光、研学旅游" }
+  ],
+  "achievements": [
+    "中国美丽乡村精品示范村",
+    "全国乡村旅游重点村",
+    "国家3A级旅游景区",
+    "浙江省文明村"
+  ]
+}

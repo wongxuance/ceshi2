@@ -1,0 +1,35 @@
+﻿# Dependencies
+node_modules/
+
+# Build outputs
+Build/
+
+# Downloads & archives
+*.zip
+*.gz
+*.rar
+
+# Our test server (temporary)
+serve_smart.cjs
+test_srv.cjs
+
+# OS
+.DS_Store
+Thumbs.db
+*.bak
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# ESLint cache
+.eslintcache
+
+# Coverage
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
